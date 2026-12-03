@@ -1,0 +1,107 @@
+{
+  "zones": [
+    {
+      "id": "clinic",
+      "network": "10.40.4.0/24",
+      "edge": "clinical-edge"
+    },
+    {
+      "id": "operator",
+      "network": "10.40.3.0/24",
+      "edge": "core"
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "dispatch",
+      "zone": "operator",
+      "address": "10.40.3.5"
+    },
+    {
+      "id": "dispatch-lab",
+      "zone": "operator",
+      "address": "10.40.3.7"
+    },
+    {
+      "id": "dispatch-standby",
+      "zone": "operator",
+      "address": "10.40.3.6"
+    },
+    {
+      "id": "handover",
+      "zone": "clinic",
+      "address": "10.40.4.8"
+    }
+  ],
+  "devices": [
+    {
+      "id": "clinical-edge",
+      "active": true,
+      "peers": [
+        "core"
+      ],
+      "routes": [
+        {
+          "network": "10.40.0.0/16",
+          "via": "core",
+          "metric": 10
+        }
+      ],
+      "rules": [
+        {
+          "id": "hs-edge-to-clinic",
+          "action": "allow",
+          "source": {
+            "zone": "operator"
+          },
+          "destination": {
+            "zone": "clinic"
+          },
+          "protocol": "tcp",
+          "ports": [
+            443,
+            443
+          ],
+          "track": true
+        }
+      ]
+    },
+    {
+      "id": "core",
+      "active": false,
+      "peers": [
+        "clinical-edge"
+      ],
+      "routes": [
+        {
+          "network": "10.40.0.0/16",
+          "via": "clinical-edge",
+          "metric": 20
+        },
+        {
+          "network": "10.40.4.0/24",
+          "via": "clinical-edge",
+          "metric": 10
+        }
+      ],
+      "rules": [
+        {
+          "id": "hs-core-to-clinic",
+          "action": "allow",
+          "source": {
+            "zone": "operator"
+          },
+          "destination": {
+            "zone": "clinic"
+          },
+          "protocol": "tcp",
+          "ports": [
+            443,
+            443
+          ],
+          "track": true
+        }
+      ]
+    }
+  ]
+}

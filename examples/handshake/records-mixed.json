@@ -1,0 +1,160 @@
+{
+  "batch": "probe-mixed-20261203",
+  "source": {
+    "id": "synthetic-probe-hospital",
+    "kind": "synthetic-handshake",
+    "trusted": true,
+    "label": "本地合成握手探针（仅合成标识）"
+  },
+  "from": "2026-12-03T00:00:00.000Z",
+  "until": "2026-12-03T03:00:00.000Z",
+  "records": [
+    {
+      "id": "hs-legacy-ok",
+      "stage": "stage-legacy",
+      "line": "dispatch",
+      "observedAt": "2026-12-03T00:10:00.000Z",
+      "protocol": "tcp",
+      "port": 443,
+      "reach": "delivered",
+      "handshake": {
+        "completed": true,
+        "version": "tls1.2",
+        "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
+        "peerIdentity": "handover-old",
+        "credential": "07b486d02e6e7a201b7804e70b4f1e8cd25762421b76cf39858779f397c509a6",
+        "serverName": "handover-legacy.clinic.synthetic"
+      }
+    },
+    {
+      "id": "hs-co-new-standby",
+      "stage": "stage-coexist",
+      "line": "dispatch-standby",
+      "observedAt": "2026-12-03T01:05:00.000Z",
+      "protocol": "tcp",
+      "port": 443,
+      "reach": "delivered",
+      "handshake": {
+        "completed": true,
+        "version": "tls1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "peerIdentity": "handover-new",
+        "credential": "060118ab3434d649bd7649b89390e7cf2de84aa028946e44995526aa161a46f3",
+        "serverName": "handover-new.clinic.synthetic"
+      }
+    },
+    {
+      "id": "hs-co-new-primary",
+      "stage": "stage-coexist",
+      "line": "dispatch",
+      "observedAt": "2026-12-03T01:10:00.000Z",
+      "protocol": "tcp",
+      "port": 443,
+      "reach": "delivered",
+      "handshake": {
+        "completed": true,
+        "version": "tls1.3",
+        "cipher": "TLS_CHACHA20_POLY1305_SHA256",
+        "peerIdentity": "handover-new",
+        "credential": "060118ab3434d649bd7649b89390e7cf2de84aa028946e44995526aa161a46f3",
+        "serverName": "handover-new.clinic.synthetic"
+      }
+    },
+    {
+      "id": "hs-co-old-weak",
+      "stage": "stage-coexist",
+      "line": "dispatch",
+      "observedAt": "2026-12-03T01:15:00.000Z",
+      "protocol": "tcp",
+      "port": 443,
+      "reach": "delivered",
+      "handshake": {
+        "completed": true,
+        "version": "tls1.0",
+        "cipher": "TLS_RSA_WITH_3DES_EDE_CBC_SHA",
+        "peerIdentity": "handover-old",
+        "credential": "07b486d02e6e7a201b7804e70b4f1e8cd25762421b76cf39858779f397c509a6",
+        "serverName": "handover-legacy.clinic.synthetic"
+      }
+    },
+    {
+      "id": "hs-co-cred-wrong",
+      "stage": "stage-coexist",
+      "line": "dispatch-standby",
+      "observedAt": "2026-12-03T01:20:00.000Z",
+      "protocol": "tcp",
+      "port": 443,
+      "reach": "delivered",
+      "handshake": {
+        "completed": true,
+        "version": "tls1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "peerIdentity": "handover-new",
+        "credential": "5636820d5d2fa7462afb967b98025b913b9f0bb5f720a80b6855541f20fe1db5",
+        "serverName": "handover-new.clinic.synthetic"
+      }
+    },
+    {
+      "id": "hs-co-no-handshake",
+      "stage": "stage-coexist",
+      "line": "dispatch",
+      "observedAt": "2026-12-03T01:25:00.000Z",
+      "protocol": "tcp",
+      "port": 443,
+      "reach": "delivered",
+      "handshake": null,
+      "note": "探针只记录到 TCP 已送达"
+    },
+    {
+      "id": "hs-co-unagreed",
+      "stage": "stage-coexist",
+      "line": "dispatch-lab",
+      "observedAt": "2026-12-03T01:30:00.000Z",
+      "protocol": "tcp",
+      "port": 443,
+      "reach": "delivered",
+      "handshake": {
+        "completed": true,
+        "version": "tls1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "peerIdentity": "handover-new",
+        "credential": "060118ab3434d649bd7649b89390e7cf2de84aa028946e44995526aa161a46f3",
+        "serverName": "handover-new.clinic.synthetic"
+      }
+    },
+    {
+      "id": "hs-new-standby-ok",
+      "stage": "stage-new",
+      "line": "dispatch-standby",
+      "observedAt": "2026-12-03T02:05:00.000Z",
+      "protocol": "tcp",
+      "port": 443,
+      "reach": "delivered",
+      "handshake": {
+        "completed": true,
+        "version": "tls1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "peerIdentity": "handover-new",
+        "credential": "060118ab3434d649bd7649b89390e7cf2de84aa028946e44995526aa161a46f3",
+        "serverName": "handover-new.clinic.synthetic"
+      }
+    },
+    {
+      "id": "hs-new-primary-ok",
+      "stage": "stage-new",
+      "line": "dispatch",
+      "observedAt": "2026-12-03T02:10:00.000Z",
+      "protocol": "tcp",
+      "port": 443,
+      "reach": "delivered",
+      "handshake": {
+        "completed": true,
+        "version": "tls1.3",
+        "cipher": "TLS_CHACHA20_POLY1305_SHA256",
+        "peerIdentity": "handover-new",
+        "credential": "060118ab3434d649bd7649b89390e7cf2de84aa028946e44995526aa161a46f3",
+        "serverName": "handover-new.clinic.synthetic"
+      }
+    }
+  ]
+}

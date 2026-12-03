@@ -1,0 +1,47 @@
+{
+  "batch": "probe-trap-old-only",
+  "source": {
+    "id": "synthetic-probe-hospital",
+    "kind": "synthetic-handshake",
+    "trusted": true,
+    "label": "本地合成握手探针（仅合成标识）"
+  },
+  "from": "2026-12-03T04:00:00.000Z",
+  "until": "2026-12-03T06:00:00.000Z",
+  "records": [
+    {
+      "id": "hs-trap-old-coexist",
+      "stage": "stage-coexist",
+      "line": "dispatch",
+      "observedAt": "2026-12-03T04:10:00.000Z",
+      "protocol": "tcp",
+      "port": 443,
+      "reach": "delivered",
+      "handshake": {
+        "completed": true,
+        "version": "tls1.2",
+        "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
+        "peerIdentity": "handover-old",
+        "credential": "07b486d02e6e7a201b7804e70b4f1e8cd25762421b76cf39858779f397c509a6",
+        "serverName": "handover-legacy.clinic.synthetic"
+      }
+    },
+    {
+      "id": "hs-trap-old-mislabeled",
+      "stage": "stage-new",
+      "line": "dispatch",
+      "observedAt": "2026-12-03T05:10:00.000Z",
+      "protocol": "tcp",
+      "port": 443,
+      "reach": "delivered",
+      "handshake": {
+        "completed": true,
+        "version": "tls1.2",
+        "cipher": "ECDHE-RSA-AES256-GCM-SHA384",
+        "peerIdentity": "handover-old",
+        "credential": "07b486d02e6e7a201b7804e70b4f1e8cd25762421b76cf39858779f397c509a6",
+        "serverName": "handover-legacy.clinic.synthetic"
+      }
+    }
+  ]
+}
